@@ -11,6 +11,7 @@ SCALER_PATH = ROOT / "models" / "trained" / "scaler.joblib"
 NN_MODEL_PATH = ROOT / "models" / "trained" / "credit_scoring_nn.pth"
 ONNX_MODEL_PATH = ROOT / "models" / "trained" / "credit_scoring_nn.onnx"
 ONNX_INT8_PATH = ROOT / "models" / "trained" / "credit_scoring_nn_int8.onnx"
+MODEL_VERSION_PATH = ROOT / "models" / "VERSION"
 
 STATUS = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
 BILLS = [f"BILL_AMT{i}" for i in range(1, 7)]
