@@ -1,0 +1,153 @@
+Модель успешно загружена!
+Лучшая эпоха: 14
+Validation Loss: 0.4357180070877075
+
+============================================================
+Batch size: 1
+============================================================
+
+PyTorch CPU
+Mean:       0.030749 ms
+P50:        0.030146 ms
+P95:        0.034500 ms
+P99:        0.051664 ms
+Throughput: 32520.97 clients/sec
+
+ONNX CPU
+Mean:       0.026246 ms
+P50:        0.006750 ms
+P95:        0.102907 ms
+P99:        0.252304 ms
+Throughput: 38100.85 clients/sec
+
+PyTorch MPS
+Mean:       0.679486 ms
+P50:        0.693542 ms
+P95:        0.764029 ms
+P99:        0.814301 ms
+Throughput: 1471.70 clients/sec
+
+============================================================
+Batch size: 32
+============================================================
+
+PyTorch CPU
+Mean:       0.031664 ms
+P50:        0.031417 ms
+P95:        0.033833 ms
+P99:        0.034458 ms
+Throughput: 1010605.16 clients/sec
+
+ONNX CPU
+Mean:       0.014808 ms
+P50:        0.014792 ms
+P95:        0.014958 ms
+P99:        0.015168 ms
+Throughput: 2161047.03 clients/sec
+
+PyTorch MPS
+Mean:       0.723113 ms
+P50:        0.721688 ms
+P95:        0.788312 ms
+P99:        1.184139 ms
+Throughput: 44253.10 clients/sec
+
+============================================================
+Batch size: 64
+============================================================
+
+PyTorch CPU
+Mean:       0.036670 ms
+P50:        0.036062 ms
+P95:        0.041875 ms
+P99:        0.042334 ms
+Throughput: 1745286.17 clients/sec
+
+ONNX CPU
+Mean:       0.024590 ms
+P50:        0.024542 ms
+P95:        0.024916 ms
+P99:        0.025291 ms
+Throughput: 2602656.39 clients/sec
+
+PyTorch MPS
+Mean:       0.753665 ms
+P50:        0.754188 ms
+P95:        0.841427 ms
+P99:        0.875661 ms
+Throughput: 84918.40 clients/sec
+
+============================================================
+Batch size: 256
+============================================================
+
+PyTorch CPU
+Mean:       0.063408 ms
+P50:        0.060291 ms
+P95:        0.083502 ms
+P99:        0.084835 ms
+Throughput: 4037361.30 clients/sec
+
+ONNX CPU
+Mean:       0.088096 ms
+P50:        0.084959 ms
+P95:        0.089758 ms
+P99:        0.155487 ms
+Throughput: 2905912.63 clients/sec
+
+PyTorch MPS
+Mean:       0.879745 ms
+P50:        0.796521 ms
+P95:        0.951723 ms
+P99:        2.738997 ms
+Throughput: 290993.40 clients/sec
+
+============================================================
+Batch size: 1024
+============================================================
+
+PyTorch CPU
+Mean:       0.180035 ms
+P50:        0.182000 ms
+P95:        0.192627 ms
+P99:        0.200462 ms
+Throughput: 5687781.16 clients/sec
+
+ONNX CPU
+Mean:       0.314807 ms
+P50:        0.311042 ms
+P95:        0.328588 ms
+P99:        0.337253 ms
+Throughput: 3252781.61 clients/sec
+
+PyTorch MPS
+Mean:       1.356349 ms
+P50:        1.276166 ms
+P95:        1.975868 ms
+P99:        2.251043 ms
+Throughput: 754967.75 clients/sec
+
+============================================================
+Batch size: 6000
+============================================================
+
+PyTorch CPU
+Mean:       0.895170 ms
+P50:        0.888563 ms
+P95:        0.951710 ms
+P99:        1.035025 ms
+Throughput: 6702634.67 clients/sec
+
+ONNX CPU
+Mean:       1.825653 ms
+P50:        1.818000 ms
+P95:        1.832849 ms
+P99:        1.866358 ms
+Throughput: 3286495.68 clients/sec
+
+PyTorch MPS
+Mean:       3.336986 ms
+P50:        3.327145 ms
+P95:        4.023757 ms
+P99:        4.985984 ms
+Throughput: 1798029.89 clients/sec

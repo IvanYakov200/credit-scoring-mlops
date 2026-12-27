@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# Виртуальное окружение
+.venv/
+
+# Данные
+data/raw/*.csv
+data/processed/*.csv
+
+# Обученные модели
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+# Переменные окружения
+.env
+
+# macOS
+.DS_Store
+
+# Тестирование
+.pytest_cache/
