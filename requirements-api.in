@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+pydantic>=2,<3
+numpy==2.4.4
+onnxruntime==1.25.0

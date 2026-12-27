@@ -2,9 +2,15 @@ import joblib
 import onnx
 import torch
 import torch.nn as nn
+import json
 
 from src.models.evaluate_model import load_model
-from src.schema import FEATURES, SCALER_PATH, ONNX_MODEL_PATH
+from src.schema import (
+    FEATURES,
+    SCALER_PATH,
+    ONNX_MODEL_PATH,
+    MODEL_VERSION_PATH,
+)
 
 
 class CreditScoringONNX(nn.Module):
@@ -32,6 +38,39 @@ class CreditScoringONNX(nn.Module):
         probabilities = torch.sigmoid(logits)
 
         return probabilities
+    
+def add_model_metadata():
+    model = onnx.load(ONNX_MODEL_PATH)
+
+    version = MODEL_VERSION_PATH.read_text(
+        encoding="utf-8"
+    ).strip()
+
+    if not version:
+        raise ValueError("Версия модели не указана")
+
+    metadata = {
+        item.key: item.value
+        for item in model.metadata_props
+    }
+
+    metadata.update({
+        "model_name": "credit_scoring_nn",
+        "model_version": version,
+        "features": json.dumps(list(FEATURES)),
+    })
+
+    onnx.helper.set_model_props(model, metadata)
+
+    onnx.checker.check_model(model)
+
+    onnx.save(model, ONNX_MODEL_PATH)
+
+    print("\nМетаданные успешно сохранены!")
+    print(f"Название модели: {metadata['model_name']}")
+    print(f"Версия модели: {version}")
+    print(f"Количество признаков: {len(FEATURES)}")    
+    
     
 def export_to_onnx():
     model = load_model()
@@ -92,4 +131,5 @@ def check_onnx_model():
     
 if __name__ == "__main__":
     export_to_onnx()
+    add_model_metadata()
     check_onnx_model()
