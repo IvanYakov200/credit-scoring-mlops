@@ -1,0 +1,5 @@
+outs:
+- md5: 3cc406afae358e8f1f5455799f469d23
+  size: 49165
+  hash: md5
+  path: credit_scoring_nn.pth
