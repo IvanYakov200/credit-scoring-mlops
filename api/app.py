@@ -147,34 +147,6 @@ def run_predictions(
 
     return predictions
 
-def predict(
-    client: ClientFeatures,
-    request: Request
-    ):
-    session = request.app.state.session
-
-    if session is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Модель не загружена"
-        )
-
-    model_input = client.to_model_input()
-
-    probability = predict_probability(
-        session,
-        model_input
-    )
-
-    predicted_class = int(
-        probability >= THRESHOLD
-    )
-
-    return PredictionResponse(
-        default_probability=probability,
-        predicted_class=predicted_class,
-        threshold=THRESHOLD
-    )
     
 
 @app.post(
